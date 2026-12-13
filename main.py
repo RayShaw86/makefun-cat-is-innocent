@@ -1,12 +1,28 @@
-import os, shutil
-SRC=os.path.join(os.path.dirname(os.path.abspath(__file__)),"01-cat-is-innocent.png")
+"""One Image: The Cat Is Innocent - entry program."""
+import os
+import shutil
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SOURCE_IMAGE = os.path.join(HERE, "01-cat-is-innocent.png")
+OUTPUT_DIR = "/output"
+OUTPUT_IMAGE = os.path.join(OUTPUT_DIR, "entry.png")
+
+
+def prepare_output_dir():
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+
+
+def copy_entry_image():
+    shutil.copyfile(SOURCE_IMAGE, OUTPUT_IMAGE)
+    return OUTPUT_IMAGE
+
+
 def main():
-    out="/output/entry.png"
-    try:
-        os.makedirs("/output",exist_ok=True)
-    except OSError:
-        out=os.path.join("output","entry.png"); os.makedirs("output",exist_ok=True)
-    shutil.copyfile(SRC,out)
-    print(out)
-if __name__=="__main__":
+    # v2: verified output path before copying the innocent cat.
+    prepare_output_dir()
+    result = copy_entry_image()
+    print(result)
+
+
+if __name__ == "__main__":
     main()
