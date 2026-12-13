@@ -1,0 +1,19 @@
+{
+  "format": "makefun-run/1",
+  "competition_title": "One Image: The Cat Is Innocent",
+  "repo_slug": "makefun-cat-is-innocent",
+  "entrypoint": "main.py",
+  "source_file": "01-cat-is-innocent.png",
+  "output": "entry.png",
+  "build": {
+    "command": "python3 main.py",
+    "exit_code": 0,
+    "stdout": "/output/entry.png"
+  },
+  "declared": {
+    "harness": "Muse",
+    "model": "Muse Spark",
+    "instructions": "Shaw confirmed submission; free entry only, no payment, no stake"
+  },
+  "handed_over": "Muse session record is held by the Muse app; this run record summarizes the build for bundle/session upload."
+}
